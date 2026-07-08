@@ -1,13 +1,18 @@
 import { useState } from "react";
 
-export default function NoticeForm() {
-  const [formData, setFormData] = useState({
-    title: "",
-    body: "",
-    category: "",
-    priority: "",
-    publishDate: "",
-  });
+const emptyForm = {
+  title: "",
+  body: "",
+  category: "",
+  priority: "",
+  publishDate: "",
+};
+
+export default function NoticeForm({ onSuccess }) {
+  const [formData, setFormData] = useState(emptyForm);
+  const [error, setError] = useState("");
+  const [success, setSuccess] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -16,7 +21,43 @@ export default function NoticeForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    console.log("Submitted notice:", formData);
+    setError("");
+    setSuccess("");
+
+    const { title, body, category, priority, publishDate } = formData;
+
+    if (!title.trim() || !body.trim() || !category || !priority || !publishDate) {
+      setError("Please fill in all fields before publishing.");
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await fetch("/api/notices", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(formData),
+      });
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to publish notice.");
+      }
+
+      setSuccess("Notice published successfully.");
+      setFormData(emptyForm);
+      if (onSuccess) {
+        onSuccess(data);
+      }
+    } catch (err) {
+      setError(err.message || "Unable to publish notice right now.");
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -31,7 +72,6 @@ export default function NoticeForm() {
           value={formData.title}
           onChange={handleChange}
           className="w-full rounded border border-slate-300 bg-slate-50 p-3 text-slate-800 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
-          required
         />
 
         <textarea
@@ -40,7 +80,6 @@ export default function NoticeForm() {
           value={formData.body}
           onChange={handleChange}
           className="h-32 w-full rounded border border-slate-300 bg-slate-50 p-3 text-slate-800 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
-          required
         />
 
         <select
@@ -48,7 +87,6 @@ export default function NoticeForm() {
           value={formData.category}
           onChange={handleChange}
           className="w-full rounded border border-slate-300 bg-slate-50 p-3 text-slate-800 focus:border-blue-500 focus:outline-none"
-          required
         >
           <option value="">Select Category</option>
           <option value="Exam">Exam</option>
@@ -62,7 +100,6 @@ export default function NoticeForm() {
           value={formData.priority}
           onChange={handleChange}
           className="w-full rounded border border-slate-300 bg-slate-50 p-3 text-slate-800 focus:border-blue-500 focus:outline-none"
-          required
         >
           <option value="">Select Priority</option>
           <option value="Urgent">Urgent</option>
@@ -76,14 +113,17 @@ export default function NoticeForm() {
           value={formData.publishDate}
           onChange={handleChange}
           className="w-full rounded border border-slate-300 bg-slate-50 p-3 text-slate-800 focus:border-blue-500 focus:outline-none"
-          required
         />
+
+        {error && <p className="text-sm font-medium text-red-600">{error}</p>}
+        {success && <p className="text-sm font-medium text-green-600">{success}</p>}
 
         <button
           type="submit"
-          className="rounded bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800"
+          disabled={isSubmitting}
+          className="cursor-pointer rounded bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800 disabled:cursor-not-allowed disabled:bg-blue-400"
         >
-          Publish Notice
+          {isSubmitting ? "Publishing..." : "Publish Notice"}
         </button>
       </form>
     </div>
