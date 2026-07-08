@@ -45,7 +45,7 @@ export default function Home() {
         <NoticeForm onSuccess={handleNoticeAdded} />
         <SearchBar />
         <CategoryFilter />
-        <NoticeCard notices={notices} loading={loading} error={error} />
+        <NoticeCard notices={notices} loading={loading} error={error} onRefresh={fetchNotices} />
       </main>
     </div>
   );
