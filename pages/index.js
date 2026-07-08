@@ -6,16 +6,15 @@ import NoticeCard from "../components/NoticeCard";
 
 export default function Home() {
   return (
-    <div>
+    <div className="min-h-screen bg-slate-50 text-slate-900">
       <Navbar />
 
-      <NoticeForm />
-
-      <SearchBar />
-
-      <CategoryFilter />
-
-      <NoticeCard />
+      <main className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-8">
+        <NoticeForm />
+        <SearchBar />
+        <CategoryFilter />
+        <NoticeCard />
+      </main>
     </div>
   );
 }

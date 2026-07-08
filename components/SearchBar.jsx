@@ -4,7 +4,7 @@ export default function SearchBar() {
       <input
         type="text"
         placeholder="Search notices"
-        className="w-full rounded border border-gray-300 p-3 shadow-sm"
+        className="w-full rounded border border-slate-300 bg-slate-50 p-3 text-slate-800 shadow-sm placeholder-slate-500 focus:border-blue-500 focus:outline-none"
       />
     </div>
   );

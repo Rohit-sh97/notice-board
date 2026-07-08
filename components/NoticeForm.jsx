@@ -20,8 +20,8 @@ export default function NoticeForm() {
   };
 
   return (
-    <div className="mx-auto mt-8 max-w-4xl rounded-lg bg-white p-6 shadow-lg">
-      <h2 className="mb-6 text-2xl font-bold">Create Notice</h2>
+    <div className="mx-auto w-full max-w-4xl rounded-xl border border-slate-200 bg-white p-6 shadow-lg">
+      <h2 className="mb-6 text-2xl font-bold text-slate-800">Create Notice</h2>
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <input
@@ -30,7 +30,7 @@ export default function NoticeForm() {
           placeholder="Notice Title"
           value={formData.title}
           onChange={handleChange}
-          className="w-full rounded border p-3"
+          className="w-full rounded border border-slate-300 bg-slate-50 p-3 text-slate-800 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
           required
         />
 
@@ -39,7 +39,7 @@ export default function NoticeForm() {
           placeholder="Notice Description"
           value={formData.body}
           onChange={handleChange}
-          className="h-32 w-full rounded border p-3"
+          className="h-32 w-full rounded border border-slate-300 bg-slate-50 p-3 text-slate-800 placeholder-slate-500 focus:border-blue-500 focus:outline-none"
           required
         />
 
@@ -47,7 +47,7 @@ export default function NoticeForm() {
           name="category"
           value={formData.category}
           onChange={handleChange}
-          className="w-full rounded border p-3"
+          className="w-full rounded border border-slate-300 bg-slate-50 p-3 text-slate-800 focus:border-blue-500 focus:outline-none"
           required
         >
           <option value="">Select Category</option>
@@ -61,7 +61,7 @@ export default function NoticeForm() {
           name="priority"
           value={formData.priority}
           onChange={handleChange}
-          className="w-full rounded border p-3"
+          className="w-full rounded border border-slate-300 bg-slate-50 p-3 text-slate-800 focus:border-blue-500 focus:outline-none"
           required
         >
           <option value="">Select Priority</option>
@@ -75,13 +75,13 @@ export default function NoticeForm() {
           name="publishDate"
           value={formData.publishDate}
           onChange={handleChange}
-          className="w-full rounded border p-3"
+          className="w-full rounded border border-slate-300 bg-slate-50 p-3 text-slate-800 focus:border-blue-500 focus:outline-none"
           required
         />
 
         <button
           type="submit"
-          className="rounded bg-blue-600 px-6 py-3 text-white hover:bg-blue-700"
+          className="rounded bg-blue-700 px-6 py-3 font-semibold text-white hover:bg-blue-800"
         >
           Publish Notice
         </button>
